@@ -566,7 +566,7 @@ static void aux_irq_handler (uint8_t port, bool state)
         }
         signals.mask |= aux_in->signal.mask;
         if(!signals.probe_triggered && aux_in->irq_mode == IRQ_Mode_Change)
-            signals.deasserted = hal.port.wait_on_input(Port_Digital, aux_in->port, WaitMode_Immediate, 0.0f) == 0;
+            signals.deasserted = ioport_wait_on_input(Port_Digital, aux_in->port, WaitMode_Immediate, 0.0f) == 0;
     }
 
     if(signals.mask) {
